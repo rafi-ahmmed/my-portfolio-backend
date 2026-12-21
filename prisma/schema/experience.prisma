@@ -1,0 +1,17 @@
+model Experience {
+  id              String    @id @default(uuid())
+  company         String
+  position        String
+  employmentType  String?
+  description     String?
+  contributions   String[]  @default([])
+  isCurrentlyWork Boolean   @default(false)
+  companyLogo     String?
+  logoPublicId    String?
+  startDate       DateTime
+  endDate         DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+   @@map("experiences")
+}

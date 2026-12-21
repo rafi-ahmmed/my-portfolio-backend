@@ -19,6 +19,9 @@ export default {
 	google_client_secret: process.env.GOOGLE_CLIENT_SECRET!,
 	google_client_callback_url: process.env.GOOGLE_CLIENT_CALLBACK_URL!,
 
+	betterAuth_url:process.env.BETTER_AUTH_URL!,
+	betterAuth_secret:process.env.BETTER_AUTH_SECRET!,
+
 	super_admin_name: process.env.SUPER_ADMIN_NAME,
 	super_admin_email: process.env.SUPER_ADMIN_EMAIL,
 	super_admin_password: process.env.SUPER_ADMIN_PASSWORD,

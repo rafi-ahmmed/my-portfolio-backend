@@ -1,12 +1,10 @@
 import { Router } from "express";
+import { AuthControllers } from "./auth.controller.js";
 
 const router = Router();
 
-// router.post(
-// 	"/login",
-// 	loginAndRegisterRateLimiter,
-// 	validateRequest(authValidation.loginZodSchema),
-// 	authControllers.login,
-// );
+router.post(
+	"/google-login", AuthControllers.googleLogin
+);
 
-export const authRoutes = router;
+export const AuthRoutes = router;

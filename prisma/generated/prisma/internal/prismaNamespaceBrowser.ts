@@ -51,8 +51,17 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  Auth: 'Auth',
-  User: 'User'
+  Admin: 'Admin',
+  ContactMessage: 'ContactMessage',
+  Education: 'Education',
+  Experience: 'Experience',
+  Profile: 'Profile',
+  SocialLink: 'SocialLink',
+  Project: 'Project',
+  ProjectImage: 'ProjectImage',
+  ProjectTechnology: 'ProjectTechnology',
+  Skill: 'Skill',
+  SkillCategory: 'SkillCategory'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -71,21 +80,7 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-export const AuthScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  password: 'password',
-  authProvider: 'authProvider',
-  googleId: 'googleId',
-  isVerified: 'isVerified',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type AuthScalarFieldEnum = (typeof AuthScalarFieldEnum)[keyof typeof AuthScalarFieldEnum]
-
-
-export const UserScalarFieldEnum = {
+export const AdminScalarFieldEnum = {
   id: 'id',
   name: 'name',
   email: 'email',
@@ -95,12 +90,159 @@ export const UserScalarFieldEnum = {
   googleId: 'googleId',
   image: 'image',
   imagePublicId: 'imagePublicId',
-  isVerified: 'isVerified',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+export type AdminScalarFieldEnum = (typeof AdminScalarFieldEnum)[keyof typeof AdminScalarFieldEnum]
+
+
+export const ContactMessageScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  message: 'message',
+  createdAt: 'createdAt'
+} as const
+
+export type ContactMessageScalarFieldEnum = (typeof ContactMessageScalarFieldEnum)[keyof typeof ContactMessageScalarFieldEnum]
+
+
+export const EducationScalarFieldEnum = {
+  id: 'id',
+  institution: 'institution',
+  degree: 'degree',
+  department: 'department',
+  description: 'description',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  isCurrentlyStudy: 'isCurrentlyStudy',
+  result: 'result',
+  certificateUrl: 'certificateUrl',
+  certificateId: 'certificateId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EducationScalarFieldEnum = (typeof EducationScalarFieldEnum)[keyof typeof EducationScalarFieldEnum]
+
+
+export const ExperienceScalarFieldEnum = {
+  id: 'id',
+  company: 'company',
+  position: 'position',
+  employmentType: 'employmentType',
+  description: 'description',
+  contributions: 'contributions',
+  isCurrentlyWork: 'isCurrentlyWork',
+  companyLogo: 'companyLogo',
+  logoPublicId: 'logoPublicId',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExperienceScalarFieldEnum = (typeof ExperienceScalarFieldEnum)[keyof typeof ExperienceScalarFieldEnum]
+
+
+export const ProfileScalarFieldEnum = {
+  id: 'id',
+  fullName: 'fullName',
+  shortBio: 'shortBio',
+  aboutBio: 'aboutBio',
+  bannerImage: 'bannerImage',
+  bannerPublicId: 'bannerPublicId',
+  resumeUrl: 'resumeUrl',
+  resumePublicId: 'resumePublicId',
+  email: 'email',
+  phone: 'phone',
+  location: 'location',
+  presentAddress: 'presentAddress',
+  hobbies: 'hobbies',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProfileScalarFieldEnum = (typeof ProfileScalarFieldEnum)[keyof typeof ProfileScalarFieldEnum]
+
+
+export const SocialLinkScalarFieldEnum = {
+  id: 'id',
+  platform: 'platform',
+  url: 'url',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SocialLinkScalarFieldEnum = (typeof SocialLinkScalarFieldEnum)[keyof typeof SocialLinkScalarFieldEnum]
+
+
+export const ProjectScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  description: 'description',
+  category: 'category',
+  liveUrl: 'liveUrl',
+  frontendRepo: 'frontendRepo',
+  backendRepo: 'backendRepo',
+  keyFeatures: 'keyFeatures',
+  challengeFace: 'challengeFace',
+  futurePlan: 'futurePlan',
+  skillTags: 'skillTags',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
+
+
+export const ProjectImageScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  imageUrl: 'imageUrl',
+  publicId: 'publicId',
+  altText: 'altText',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProjectImageScalarFieldEnum = (typeof ProjectImageScalarFieldEnum)[keyof typeof ProjectImageScalarFieldEnum]
+
+
+export const ProjectTechnologyScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  projectId: 'projectId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProjectTechnologyScalarFieldEnum = (typeof ProjectTechnologyScalarFieldEnum)[keyof typeof ProjectTechnologyScalarFieldEnum]
+
+
+export const SkillScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  icon: 'icon',
+  iconPublicId: 'iconPublicId',
+  categoryId: 'categoryId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SkillScalarFieldEnum = (typeof SkillScalarFieldEnum)[keyof typeof SkillScalarFieldEnum]
+
+
+export const SkillCategoryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SkillCategoryScalarFieldEnum = (typeof SkillCategoryScalarFieldEnum)[keyof typeof SkillCategoryScalarFieldEnum]
 
 
 export const SortOrder = {

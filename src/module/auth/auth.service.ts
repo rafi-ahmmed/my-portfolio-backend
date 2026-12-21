@@ -1,7 +1,14 @@
 
 
+
+const googleLogin = async () => {
+
+
+
+};
+
 // const registerUser = async (payload: any) => {};
 
-export const authServices = {
-
+export const AuthServices = {
+   googleLogin
 };

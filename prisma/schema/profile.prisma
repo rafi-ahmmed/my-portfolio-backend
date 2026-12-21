@@ -1,0 +1,29 @@
+model Profile {
+  id               String       @id @default(uuid())
+  fullName         String
+  shortBio         String?
+  aboutBio         String?
+  bannerImage      String?
+  bannerPublicId   String?
+  resumeUrl        String?
+  resumePublicId   String?
+  email            String
+  phone            String?
+  location         String?
+  presentAddress   String?
+  hobbies          String[] @default([])
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("auth")
+}
+
+model SocialLink {
+  id        String   @id @default(uuid())
+  platform  String
+  url       String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("socialLinks")
+}

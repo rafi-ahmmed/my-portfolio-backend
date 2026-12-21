@@ -14,10 +14,10 @@ import config from "./config/index.js";
 import { globalErrorHandler } from "./middlewares/globalErrorHandler.js";
 import { notFound } from "./middlewares/notFound.js";
 import { globalRateLimiter } from "./middlewares/rate-limiter.js";
-import { authRoutes } from "./module/auth/auth.route.js";
-import { prisma } from "./lib/prisma.js";
-import { getRedisStatus, redisClient } from "./lib/redis.js";
 import { HealthRoute } from "./module/health/health.route.js";
+import { toNodeHandler } from "better-auth/node";
+import { betterAuthInstance } from "./lib/auth.js";
+import { AuthRoutes } from "./module/auth/auth.route.js";
 
 const app: Application = express();
 
@@ -35,6 +35,9 @@ app.use(
 	}),
 );
 
+// Better auth
+app.all("/api/auth/*", toNodeHandler(betterAuthInstance))
+
 // Parse request bodies
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -48,8 +51,12 @@ app.use(passport.initialize());
 // Global rate limiter
 app.use(globalRateLimiter);
 
-// Routes
-app.use("/api/v1/auth", authRoutes);
+//******** Main Routes *********//
+app.use("/api/v1/auth", AuthRoutes);
+
+
+// Health route - checks real dependency connectivity
+app.use("/health", HealthRoute)
 
 // For testing
 app.delete("/test", async (req: Request, res: Response, next: NextFunction) => {
@@ -76,8 +83,7 @@ app.get("/", async (_req: Request, res: Response) => {
 	});
 });
 
-// Health route - checks real dependency connectivity
-app.use("/health", HealthRoute)
+
 
 app.use(globalErrorHandler);
 app.use(notFound);

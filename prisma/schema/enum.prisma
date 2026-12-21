@@ -8,4 +8,13 @@ enum AuthProvider {
   GOOGLE
 }
 
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+}
 
+enum ProjectCategory {
+  FULL_STACK
+  FRONTEND
+  BACKEND
+}

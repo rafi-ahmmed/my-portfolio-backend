@@ -8,6 +8,15 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/Auth.js'
-export type * from './models/User.js'
+export type * from './models/Admin.js'
+export type * from './models/ContactMessage.js'
+export type * from './models/Education.js'
+export type * from './models/Experience.js'
+export type * from './models/Profile.js'
+export type * from './models/SocialLink.js'
+export type * from './models/Project.js'
+export type * from './models/ProjectImage.js'
+export type * from './models/ProjectTechnology.js'
+export type * from './models/Skill.js'
+export type * from './models/SkillCategory.js'
 export type * from './commonInputTypes.js'
