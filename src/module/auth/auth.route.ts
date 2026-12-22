@@ -7,7 +7,9 @@ import {
 import passport from "passport";
 import type { Admin } from "../../../prisma/generated/prisma/client.js";
 import AppError from "../../errors/appError.js";
+import { validateRequest } from "../../middlewares/validateRequest.js";
 import { AuthControllers } from "./auth.controller.js";
+import { AuthValidation } from "./auth.validation.js";
 
 const router = Router();
 
@@ -42,5 +44,13 @@ router.get(
 		)(req, res, next);
 	},
 );
+
+router.post(
+	"/login",
+	validateRequest(AuthValidation.loginZodSchema),
+	AuthControllers.login,
+);
+
+router.post("/refresh-token", AuthControllers.refreshToken);
 
 export const AuthRoutes = router;

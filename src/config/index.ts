@@ -19,8 +19,8 @@ export default {
 	google_client_secret: process.env.GOOGLE_CLIENT_SECRET!,
 	google_client_callback_url: process.env.GOOGLE_CLIENT_CALLBACK_URL!,
 
-	betterAuth_url:process.env.BETTER_AUTH_URL!,
-	betterAuth_secret:process.env.BETTER_AUTH_SECRET!,
+	betterAuth_url: process.env.BETTER_AUTH_URL!,
+	betterAuth_secret: process.env.BETTER_AUTH_SECRET!,
 
 	super_admin_name: process.env.SUPER_ADMIN_NAME,
 	super_admin_email: process.env.SUPER_ADMIN_EMAIL,
@@ -42,6 +42,7 @@ export default {
 	email_sender: process.env.EMAIL_SENDER!,
 	smtp_user: process.env.SMTP_USER!,
 	smtp_password: process.env.SMTP_PASSWORD!,
+	resend_api_key: process.env.RESEND_API_KEY!,
 
 	cloudinary_cloud_name: process.env.CLOUDINARY_CLOUD_NAME!,
 	cloudinary_api_key: process.env.CLOUDINARY_API_KEY!,

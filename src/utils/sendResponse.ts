@@ -4,10 +4,6 @@ type TMeta = {
 	page?: number;
 	limit?: number;
 	total?: number;
-	approved?: number;
-	pending?: number;
-	completed?: number;
-	active?: number;
 };
 
 type TResponse<T> = {

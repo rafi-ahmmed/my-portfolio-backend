@@ -17,6 +17,8 @@ import { notFound } from "./middlewares/notFound.js";
 import { globalRateLimiter } from "./middlewares/rate-limiter.js";
 import { AuthRoutes } from "./module/auth/auth.route.js";
 import { HealthRoute } from "./module/health/health.route.js";
+import { MessageRoutes } from "./module/message/message.route.js";
+import { SkillRoutes } from "./module/skill/skill.route.js";
 
 const app: Application = express();
 
@@ -47,6 +49,8 @@ app.use(globalRateLimiter);
 
 //******** Main Routes *********//
 app.use("/api/v1/auth", AuthRoutes);
+app.use("/api/v1/skills", SkillRoutes);
+app.use("/api/v1/messages", MessageRoutes);
 
 // Health route - checks real dependency connectivity
 app.use("/health", HealthRoute);
