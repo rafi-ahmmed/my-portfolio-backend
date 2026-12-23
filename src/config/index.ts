@@ -43,6 +43,7 @@ export default {
 	smtp_user: process.env.SMTP_USER!,
 	smtp_password: process.env.SMTP_PASSWORD!,
 	resend_api_key: process.env.RESEND_API_KEY!,
+	contact_receiver_email: process.env.CONTACT_RECEIVER_EMAIL,
 
 	cloudinary_cloud_name: process.env.CLOUDINARY_CLOUD_NAME!,
 	cloudinary_api_key: process.env.CLOUDINARY_API_KEY!,

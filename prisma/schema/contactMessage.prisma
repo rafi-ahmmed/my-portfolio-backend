@@ -3,6 +3,7 @@ model ContactMessage {
   id        String   @id @default(uuid())
   name      String
   email     String
+  number    String?
   message   String
   createdAt DateTime @default(now())
 

@@ -33,13 +33,13 @@ export const googleLoginRateLimiter = rateLimit({
 	},
 });
 
-export const paymentRateLimiter = rateLimit({
-	windowMs: 60 * 1000,
-	limit: 5,
-	standardHeaders: "draft-8",
-	legacyHeaders: false,
+export const contactMessageLimiter = rateLimit({
+	windowMs: 60 * 60 * 1000, // 1 hour
+	limit: 3,
 	message: {
 		success: false,
-		message: "Too many payment requests. Please try again later.",
+		message: "Too many messages. Please try again later.",
 	},
+	standardHeaders: "draft-8",
+	legacyHeaders: false,
 });

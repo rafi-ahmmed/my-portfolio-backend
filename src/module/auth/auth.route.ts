@@ -7,6 +7,10 @@ import {
 import passport from "passport";
 import type { Admin } from "../../../prisma/generated/prisma/client.js";
 import AppError from "../../errors/appError.js";
+import {
+	googleLoginRateLimiter,
+	loginAndRegisterRateLimiter,
+} from "../../middlewares/rate-limiter.js";
 import { validateRequest } from "../../middlewares/validateRequest.js";
 import { AuthControllers } from "./auth.controller.js";
 import { AuthValidation } from "./auth.validation.js";
@@ -15,6 +19,7 @@ const router = Router();
 
 router.get(
 	"/google",
+	googleLoginRateLimiter,
 	passport.authenticate("google", {
 		scope: ["profile", "email"],
 		session: false,
@@ -47,6 +52,7 @@ router.get(
 
 router.post(
 	"/login",
+	loginAndRegisterRateLimiter,
 	validateRequest(AuthValidation.loginZodSchema),
 	AuthControllers.login,
 );
