@@ -87,22 +87,7 @@
               </div>
 
               <!-- CTA Button -->
-              <table role="presentation" cellspacing="0" cellpadding="0" border="0">
-                <tr>
-                  <td style="border-radius:10px;background:linear-gradient(90deg,#f59e0b 0%,#ea580c 100%);">
-                    <a href="mailto:<%= sender.email %>?subject=Re:%20Portfolio%20Inquiry" style="display:inline-block;padding:12px 22px;font-size:14px;font-weight:700;color:#050816;text-decoration:none;">
-                      Reply to <%= sender.name %>
-                    </a>
-                  </td>
-                  <% if (sender.phone) { %>
-                    <td style="padding-left:12px;">
-                      <a href="tel:<%= sender.phone %>" style="display:inline-block;padding:11px 18px;font-size:14px;font-weight:600;color:#f8fafc;text-decoration:none;border:1px solid rgba(255,255,255,0.16);border-radius:10px;background-color:rgba(255,255,255,0.04);">
-                        Call Now
-                      </a>
-                    </td>
-                  <% } %>
-                </tr>
-              </table>
+              
             </td>
           </tr>
 

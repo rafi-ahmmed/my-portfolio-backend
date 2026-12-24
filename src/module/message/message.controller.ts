@@ -10,7 +10,7 @@ const sendMessage = catchAsync(async (req: Request, res: Response) => {
 	sendResponse(res, {
 		statusCode: httpStatus.CREATED,
 		success: true,
-		message: "Message sent successfully",
+		message: "Thanks for reaching out! I'll respond soon..",
 		data: result,
 	});
 });
